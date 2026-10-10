@@ -1,10 +1,10 @@
 {
-  "aggregate": "d90b53c30ea3a9f9f3656bb2bc53e9a092ba4e29935f60992c7c6527030abda9",
+  "aggregate": "5d0cffc1140bec66c799c2ff3bf8c3d0ace1669b3b176c886baedcac7d91a1e0",
   "entries": [
     {
       "path": ".code-polishy.json",
-      "sha256": "7c1c2a42171bb0f42bc6924fc62cb53e0df2005a21ee84b2f1ee31d77905e07f",
-      "size": 8210
+      "sha256": "6ca023ee4bc8de617b6ed0a7d5b6320b6830eceaecb26fbdfee79f0e4f29cc39",
+      "size": 9292
     },
     {
       "path": ".code-polishy.lock.json",
@@ -52,6 +52,11 @@
       "size": 917
     },
     {
+      "path": "docs/security/dependency-assessments.md",
+      "sha256": "fabbe1eb0e7d743249099fd71275c452e4ae092914de385daddefe7ba3bb6738",
+      "size": 1636
+    },
+    {
       "path": "fixture.html",
       "sha256": "ada4ed5527bd7ec7769d677e96d4dd583813a4494d45502499e531ae0eed9bdc",
       "size": 622
@@ -73,8 +78,8 @@
     },
     {
       "path": "LICENSE",
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "size": 11358
+      "sha256": "5d14eb1d1819dfd84ec3e730ec31cfc212b3f497d851d106382d95dce3a30378",
+      "size": 11363
     },
     {
       "path": "package.json",

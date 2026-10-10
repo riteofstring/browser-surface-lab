@@ -201,6 +201,25 @@
     "minimumReleaseAgeDays": 30,
     "preferredNewDependencyAgeDays": 90,
     "auditLevel": "low",
+    "vulnerabilityAssessments": [
+      {
+        "id": "ghsa-68fv-2mgg-jv7q-unreachable",
+        "ecosystem": "pnpm",
+        "advisory": "GHSA-68fv-2mgg-jv7q",
+        "package": "source-map-js",
+        "affectedVersion": "1.2.1",
+        "scope": "pnpm-lock.yaml",
+        "severity": "high",
+        "status": "not-affected",
+        "basis": "unreachable",
+        "reason": "The only resolved caller is PostCSS 8.5.26 through Vite. Its input, previous-map and map-generator modules use SourceMapConsumer and SourceMapGenerator, never the vulnerable SourceNode.fromStringWithSourceMap API. Repository source has no SourceNode caller.",
+        "impact": "The unbounded generated-line loop is unreachable through the enabled build APIs. Build maps also originate in checked-in sources and locked tools, not a service accepting uploaded maps.",
+        "evidence": "https://github.com/riteofstring/browser-surface-lab/blob/main/docs/security/dependency-assessments.md",
+        "owner": "Codex",
+        "reviewed": "2026-10-10",
+        "expires": "2026-10-31"
+      }
+    ],
     "allowedLicenses": [
       "0BSD",
       "Apache-2.0",
