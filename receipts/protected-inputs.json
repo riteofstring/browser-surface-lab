@@ -1,5 +1,5 @@
 {
-  "aggregate": "0ba532a196848f9f2c3db48d5bad3d6dd7e2685aa1b851f8f2360ad5abbc31da",
+  "aggregate": "2e1e0b2e1f31392b3f0e1d12d8bcd5cd6e7ebdfba4335ff963994c43cd0b61a0",
   "entries": [
     {
       "path": ".code-polishy.json",
@@ -313,8 +313,8 @@
     },
     {
       "path": "tests/canvas-capture.spec.ts",
-      "sha256": "2db09ae57a9ac2c90692a53e712d80c210006f7e7aef2b62bda29d370a96c298",
-      "size": 8834
+      "sha256": "ab23b83745362bff1f6fffd411404fa6d5392a2c195af927178168a6b364cc19",
+      "size": 9658
     },
     {
       "path": "tests/hover-rules.unit.ts",

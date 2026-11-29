@@ -1,23 +1,29 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// HTML-in-Canvas changed shape in Chrome 157; support both, as Onirigiri does.
 interface ElementImage {
-  readonly width: number;
+  readonly width?: number;
   close(): void;
 }
 
 interface ElementCanvas extends HTMLCanvasElement {
   captureElementImage(element: Element): ElementImage;
+  getElementImageDefaultSize?(image: ElementImage): { width: number };
   requestPaint(): void;
 }
 
 interface ElementQueue extends GPUQueue {
-  copyElementImageToTexture(
+  copyElementImageToTexture?(
     source: { source: ElementImage },
     destination: {
       destination: { texture: GPUTexture; premultipliedAlpha: boolean };
       width: number;
       height: number;
     },
+  ): void;
+  drawElementImageToTexture?(
+    source: { source: ElementImage },
+    destination: { texture: GPUTexture; premultipliedAlpha: boolean },
   ): void;
 }
 
@@ -66,6 +72,7 @@ async function capturePixels(page: Page) {
     canvas.height = height * devicePixelRatio;
     canvas.style.cssText = `display:block;width:${width}px;height:${height}px`;
     canvas.setAttribute("layoutsubtree", "");
+    canvas.setAttribute("content", "drawable");
     content.setAttribute("drawable", "");
     const device =
       await (await navigator.gpu.requestAdapter())!.requestDevice();
@@ -88,8 +95,12 @@ async function capturePixels(page: Page) {
           let image: ElementImage | undefined;
           try {
             image = canvas.captureElementImage(content);
-            if (Math.abs(image.width - width) > 1) {
-              scale *= image.width / width;
+            const imageWidth =
+              image.width ?? canvas.getElementImageDefaultSize!(image).width;
+            const expectedWidth =
+              (content.offsetWidth * canvas.width) / canvas.offsetWidth;
+            if (Math.abs(imageWidth - expectedWidth) > 1) {
+              scale *= imageWidth / expectedWidth;
               Object.assign(canvas.style, {
                 zoom: String(1 / scale),
                 scale: String(scale),
@@ -98,17 +109,22 @@ async function capturePixels(page: Page) {
               canvas.requestPaint();
               return;
             }
-            (device.queue as ElementQueue).copyElementImageToTexture(
-              { source: image },
-              {
-                destination: {
-                  texture: context.getCurrentTexture(),
-                  premultipliedAlpha: true,
+            const queue = device.queue as ElementQueue;
+            const texture = context.getCurrentTexture();
+            if (queue.copyElementImageToTexture)
+              queue.copyElementImageToTexture(
+                { source: image },
+                {
+                  destination: { texture, premultipliedAlpha: true },
+                  width: canvas.width,
+                  height: canvas.height,
                 },
-                width: canvas.width,
-                height: canvas.height,
-              },
-            );
+              );
+            else
+              queue.drawElementImageToTexture!(
+                { source: image },
+                { texture, premultipliedAlpha: true },
+              );
             canvas.removeEventListener("paint", paint);
             resolve(canvas.toDataURL());
           } catch (error) {
