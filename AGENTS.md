@@ -2,14 +2,14 @@
 
 - Run pinned Code Polishy through `./code-polishyw` (PowerShell:
   `.\code-polishyw.ps1`); use `setup` if the release is absent.
-- Before repo changes, run `./code-polishyw docs read agent-workflows`
-  and follow its version-matched request-capture and delivery rules.
+- Reuse workflow, review and design context while release, policy, scope,
+  mappings and documents stay unchanged. Retrieve missing context before edits.
 - During upgrades, outgoing guidance governs until the exact incoming release
   atomically rewrites the lock, activating its guidance.
-- `.code-polishy.json` declares modules, dependency direction, capabilities,
-  commands, tests, artifacts, and exceptions; it cannot weaken the locked baseline.
-- Keep updates outcome-first and under 100 words; detail only for action or
-  safety.
+- Talk to the user like a CEO with ADHD. Lead with the outcome, use plain
+  language, and default to one short paragraph or at most five bullets. Include
+  only facts and decisions that concern the user; add detail only on request or
+  for action or safety.
 - Edit root `## Project principles` only at the caller's explicit request;
   specialization cannot weaken the baseline.
 
@@ -23,9 +23,9 @@
   evidence. Never hash local state for change detection, mirror an authoritative
   digest, or rehash within one trusted operation.
 - Add compatibility, migration, or transitional code only on explicit request.
-- Before governed source changes, retrieve `code-polishy design-context` for
-  the scope. Reuse it until scope, mappings, or documents change. Follow
-  `agent-workflows` for missing rationale and design updates.
+- Retrieve missing rationale and review requirements with `design-context`.
+  For selected review, use `behavior-review capture-intent --intent-file -`
+  before edits; otherwise no journal. Record HEAD once; follow `agent-workflows`.
 - Honor `quality.allowComments`: when false, omit prose comments and docstrings
   from governed handwritten source; when true, preserve useful accurate comments
   and add only what code cannot convey. Put non-local rationale in mapped design
@@ -40,8 +40,8 @@
 - Pin dependencies and package managers exactly; use frozen locks. Generate
   update locks without scripts. Before installation, run
   `code-polishy dependency-review --base <merge-target>`; then install frozen
-  with scripts off, run `code-polishy supply-chain --offline`, and test.
-- Agents own dependency assessments; no human sign-off. Trace advisory inputs
+  with scripts off, complete its reported deferred checks, and test.
+- Agents own `not-affected`; users approve `risk-accepted`. Trace advisory inputs
   to API and impact; presence is not exposure. Retain aged versions if unaffected.
   Admit fixes under 30 days only if waiting is riskier and no aged fix or practical
   mitigation suffices. Document both risks; unknown is not unaffected.
@@ -59,17 +59,16 @@
 
 ## Reviews and delivery
 
-- Agent review cannot replace policy checks or required human approval.
 - Use caller's checkout for ordinary interactive work; use
   `code-polishy task-session` for unattended work or explicitly requested
   isolation.
 - For ordinary Markdown-only work, run `code-polishy format --git-changes`, fix
   its findings, and skip application tests. Verify control and product-input
   Markdown as source.
-- During development, run the narrowest useful exact test after a coherent
-  runnable change, not after every edit or chat turn. Use
-  `code-polishy test --changed` at a completed source boundary only when a final
-  gate will not immediately follow. Resolve its base using `agent-workflows`.
+- Run the narrowest useful exact test after a coherent runnable change, not
+  every edit or turn. At source completion, run `check --git-changes` before
+  committing, then `test --changed --base TASK_BASE`. Skip this sequence when
+  a selected gate immediately subsumes it; retain useful earlier exact tests.
 - Run `code-polishy merge-gate --base REF` only at a genuine merge or release
   checkpoint through `verification.finalGateOwner`. Ordinary task completion,
   commits, and delivery do not select it. Duplicate only on request; an exact

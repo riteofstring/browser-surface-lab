@@ -1,14 +1,14 @@
 {
-  "aggregate": "af1b5c0f7c6930c0f1a7811f1b586b728fe295423c3095f898cdcd4d7e783520",
+  "aggregate": "0ba532a196848f9f2c3db48d5bad3d6dd7e2685aa1b851f8f2360ad5abbc31da",
   "entries": [
     {
       "path": ".code-polishy.json",
-      "sha256": "6ca023ee4bc8de617b6ed0a7d5b6320b6830eceaecb26fbdfee79f0e4f29cc39",
-      "size": 9292
+      "sha256": "391cc57ac578f851d3f174d9756219a93fc96a725f59a8e18171e3ef88e2ead1",
+      "size": 8356
     },
     {
       "path": ".code-polishy.lock.json",
-      "sha256": "c47fd9e39b143fee0a448523b6189df8fb151c5170b9fe0e172f3b222a1244a1",
+      "sha256": "a7c2dbdcbaea7159587a660367d307905746f888d19a88f2905bc156cf5dcae6",
       "size": 1858
     },
     {
@@ -18,8 +18,8 @@
     },
     {
       "path": ".node-version",
-      "sha256": "105cea6ab21beabd59f0ce9c72349435c99d6012981875d22aae70494f10dc10",
-      "size": 7
+      "sha256": "9185b9f67843cabfa8054f65ce47ce0b52036b0bfe07ae5a6b834d97cc127140",
+      "size": 8
     },
     {
       "path": ".npmrc",
@@ -28,18 +28,18 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "88801dd86f09881f4bb9158da3c198edfda8e051e2ef75df7bfdfcd8434ad075",
-      "size": 7448
+      "sha256": "67a00b7367b128463da3929603a93154be5ef4d713b845ecfb0369c0b8d6d1df",
+      "size": 7440
     },
     {
       "path": "code-polishyw",
-      "sha256": "88c657328f3ea3f677c291aeae726dc6e287d3de112a2cd4be553f9ae4200fd8",
-      "size": 5678
+      "sha256": "fc9b13d0657de712a53054d576ba7f664aa297349085a1436378c638583a3df8",
+      "size": 5693
     },
     {
       "path": "code-polishyw.ps1",
-      "sha256": "e03497be2c01b2cd81f3336477dd89801f4fdf66447ca7062a645f05bbd9a79e",
-      "size": 9447
+      "sha256": "375e2480ad882aebe0cce64e87abd398d536fba14ebd3b5955f054eea9827cdc",
+      "size": 9461
     },
     {
       "path": "docs/design/lab-architecture.md",
@@ -55,11 +55,6 @@
       "path": "docs/hover.md",
       "sha256": "92aceaf5fffcd0586fdd3db8e93064192911b350e7299666251a60745a6b56fa",
       "size": 2534
-    },
-    {
-      "path": "docs/security/dependency-assessments.md",
-      "sha256": "fabbe1eb0e7d743249099fd71275c452e4ae092914de385daddefe7ba3bb6738",
-      "size": 1636
     },
     {
       "path": "fixture.html",
@@ -88,7 +83,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "57817e05f93f9cc017c334a34e26ab2026aeffae33a81d70f904f0ac0b935084",
+      "sha256": "2a99e9c085816727a82b44ab43809b2d5034495e2bb7d47f48e33ccdf8fbaeb7",
       "size": 1269
     },
     {
@@ -98,13 +93,13 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "sha256": "7a7c7230995e6d6e1e588726ac6edffa00d5fac4e3262a377f5d386ccf071b85",
-      "size": 26697
+      "sha256": "286f5ffb72024e659f01df70de6a3819c1993fe8a52cca07aaf2962323fab236",
+      "size": 26873
     },
     {
       "path": "pnpm-workspace.yaml",
-      "sha256": "3b1a885376f43a8ecb466c75afa2bc756612bbb01a9fd7287ec5af1b64a51ce4",
-      "size": 196
+      "sha256": "1d6b5fc6f9fa4fd4bfc18c5e50aa4e2cecda10e2ef2119cd85cd216f813f30a3",
+      "size": 78
     },
     {
       "path": "public/assets/tier1-video.webm",

@@ -1,8 +1,4 @@
 minimumReleaseAge: 43200
-minimumReleaseAgeStrict: true
-minimumReleaseAgeIgnoreMissingTime: false
 trustPolicy: no-downgrade
-trustLockfile: false
-blockExoticSubdeps: true
 
 onlyBuiltDependencies: []
