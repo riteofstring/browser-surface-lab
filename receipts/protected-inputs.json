@@ -1,5 +1,5 @@
 {
-  "aggregate": "5d0cffc1140bec66c799c2ff3bf8c3d0ace1669b3b176c886baedcac7d91a1e0",
+  "aggregate": "af1b5c0f7c6930c0f1a7811f1b586b728fe295423c3095f898cdcd4d7e783520",
   "entries": [
     {
       "path": ".code-polishy.json",
@@ -50,6 +50,11 @@
       "path": "docs/design/protected-inputs.md",
       "sha256": "3c4c14b9e1fd9d8ac3fd114c0318bc3d65a1f5915bdc62a206246a1278f12fd8",
       "size": 917
+    },
+    {
+      "path": "docs/hover.md",
+      "sha256": "92aceaf5fffcd0586fdd3db8e93064192911b350e7299666251a60745a6b56fa",
+      "size": 2534
     },
     {
       "path": "docs/security/dependency-assessments.md",
@@ -108,8 +113,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "3252c04e45f31b024a4a6b661edc6824cece84307d9274e7290e5791b1fbf310",
-      "size": 9778
+      "sha256": "eddc6df6b762b018642c235bba72d8377da24a2ccb5e26832f1b7488c7a62589",
+      "size": 7690
     },
     {
       "path": "scripts/freeze-protected-inputs.mjs",
